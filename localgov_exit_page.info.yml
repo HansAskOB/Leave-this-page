@@ -6,7 +6,7 @@ core_version_requirement: ^11.1
 dependencies:
   - drupal:node
   - drupal:field
-# Ships its own translations (translations/<project>.<langcode>.po). Drupal's
-# locale module imports them on locale:check / locale:update.
+# Ships its own translations (translations/<project>.<langcode>.po). The path is
+# added in ExitPageHooks::localeTranslationProjectsAlter(), wherever the module
+# is installed, and locale:check / locale:update import them.
 'interface translation project': localgov_exit_page
-'interface translation server pattern': modules/custom/localgov_exit_page/translations/%project.%language.po

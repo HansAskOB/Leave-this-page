@@ -6,6 +6,7 @@ namespace Drupal\localgov_exit_page\Hook;
 
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Extension\ModuleExtensionList;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Routing\AdminContext;
 use Drupal\Core\Routing\RouteMatchInterface;
@@ -41,6 +42,7 @@ final class ExitPageHooks {
     private readonly RouteMatchInterface $routeMatch,
     private readonly AdminContext $adminContext,
     private readonly RequestStack $requestStack,
+    private readonly ModuleExtensionList $moduleList,
   ) {}
 
   /**
@@ -54,6 +56,20 @@ final class ExitPageHooks {
     return '<p>' . $this->t('Adds an "Exit this page" button and keyboard shortcut (Shift three times) to pages where a visitor may be at risk if someone sees what they are reading. Choose the pages and the neutral site under <a href=":url">Exit this page</a>. Editors can also switch the button on for a single page with a checkbox field.', [
       ':url' => Url::fromRoute('localgov_exit_page.settings')->toString(),
     ]) . '</p>';
+  }
+
+  /**
+   * Implements hook_locale_translation_projects_alter().
+   *
+   * Points the locale module at the .po files shipped with the module, so
+   * they are imported wherever the module is installed (custom or contrib).
+   */
+  #[Hook('locale_translation_projects_alter')]
+  public function localeTranslationProjectsAlter(array &$projects): void {
+    if (isset($projects['localgov_exit_page'])) {
+      $projects['localgov_exit_page']['info']['interface translation server pattern'] =
+        $this->moduleList->getPath('localgov_exit_page') . '/translations/%project.%language.po';
+    }
   }
 
   /**
