@@ -2,11 +2,65 @@
 
 Adds an **Exit this page** button and keyboard shortcut to pages where a
 visitor may be at risk if someone who controls them sees what they are
-reading: domestic abuse, child protection, sexual violence and similar.
-Follows the GOV.UK Design System component
+reading.
+
+## Why this module exists
+
+**The problem.** Pages about domestic abuse, child protection, sexual
+violence, forced marriage, honour-based abuse and similar topics are read by
+people who may be watched: a partner, a parent, a relative who checks the
+browser or looks over their shoulder. If that person sees the visit, the
+reader can be in danger. Every council has these pages. Most publish them
+with nothing that helps the reader get away from them quickly.
+
+**The pattern.** The GOV.UK Design System solved this with
 [Exit this page](https://design-system.service.gov.uk/components/exit-this-page/)
-and pattern
-[Help users to exit a page quickly](https://design-system.service.gov.uk/patterns/exit-a-page-quickly/).
+and the pattern
+[Help users to exit a page quickly](https://design-system.service.gov.uk/patterns/exit-a-page-quickly/),
+both user-tested with people who have been in that situation. This module
+brings that pattern to Drupal so that no council has to build it again:
+the same button, the same shortcut (Shift three times), the same guidance
+text, and the same care about what happens after the button is pressed.
+
+**Why not an existing module.** The contributed Quick Exit module puts a link
+in the main menu and has no keyboard shortcut, no screen reader feedback and
+no `location.replace`, so the Back button brings the page straight back.
+Those three things are what make the GOV.UK pattern work, and they are the
+reason this module exists.
+
+**Design decisions, and why.**
+
+- *Which pages get the button is configuration, not code.* Path prefixes and
+  a per-page checkbox, so an editor or site builder can add a page without a
+  deployment, and another council can use its own paths.
+- *Three tiers.* Tier 1, mandatory: the reader can be in danger if the visit
+  is seen (abuse, child protection, sexual violence). Tier 2, recommended:
+  sensitive but not dangerous (debt, addiction, mental health). Tier 3, no
+  button: everything else, including emergency help pages, where a button
+  that leaves the page would get in the way. The criterion is danger from a
+  person who controls the reader, not how sensitive the topic feels.
+- *Neutral colour, not red.* The button is an exit, not a warning. A red
+  button draws the eye of anyone looking at the screen.
+- *Replace, do not navigate.* `location.replace` removes the page from the
+  session history. The page is hidden the instant the button is used, before
+  the neutral site has loaded, and the document title is cleared.
+- *Shift three times.* The GOV.UK shortcut: easy to press with one hand under
+  a table, hard to trigger by accident. Shift together with another key, as
+  when typing a capital letter, does not count.
+- *Screen readers get the same help.* A polite live region announces how
+  many presses remain, so a blind reader knows the shortcut is working.
+- *Works without JavaScript.* The button is an ordinary link to the neutral
+  site. The shortcut and the history handling need JavaScript; the escape
+  itself does not.
+- *Accessible from the start.* 44 px hit area, visible focus ring, visible
+  border in forced-colours mode, hidden when printed. Every council that
+  installs the module inherits this, so it has to be right in the module,
+  not fixed in each theme.
+- *Themes override the template, not the behaviour.* The two
+  `data-localgov-exit-page*` attributes are the contract between markup and
+  JavaScript. Everything else is the theme's to change.
+
+## What it does
 
 - A button at the top of the page replaces the page with a neutral site
   (`location.replace`), so the Back button does not bring the page back. The
@@ -15,6 +69,16 @@ and pattern
   another key (typing a capital letter) does not count. A live region tells
   screen reader users how many presses remain.
 - Without JavaScript the button is an ordinary link.
+
+## Installation
+
+Requires Drupal 11.1 or later (the module uses hook attributes). Place the
+module in `modules/custom` or install it with Composer once it is published,
+then enable it:
+
+```
+drush en localgov_exit_page
+```
 
 ## Which pages
 
@@ -49,16 +113,26 @@ overriding anything:
 --localgov-exit-page-focus
 ```
 
-Red is deliberately not used: the button is an exit, not a warning. The
-button has a 44 px hit area and a visible border in forced-colours mode.
-
 ## Translations
 
 The module ships its own `.po` files in `translations/` and declares them in
 `localgov_exit_page.info.yml`, so `drush locale:check && drush locale:update`
-imports them. Norwegian Bokmål is included.
+imports them. Norwegian Bokmål is included. Other languages are welcome as
+pull requests.
+
+## Before going live
+
+Test the button and the shortcut in every browser your residents use, and
+with at least one screen reader. The pattern only helps if it works for the
+person who needs it most, on the device they happen to have.
 
 ## Origin
 
-Written for LocalGov Norge (Askøy kommune) in December 2026 and offered to
-LocalGov Drupal as a shared component.
+Written for LocalGov Norge (Askøy kommune, Norway) in December 2026, where
+it is in use on the child protection and "Do you need help?" sections, and
+offered to LocalGov Drupal as a shared component. Issues and pull requests
+are welcome.
+
+## Licence
+
+GPL-2.0-or-later, like Drupal itself. See `LICENSE.txt`.
