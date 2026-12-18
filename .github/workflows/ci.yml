@@ -39,7 +39,6 @@ jobs:
           cd drupal
           composer require drupal/core-dev:^11.1 --dev -W --no-interaction --no-progress
           composer require mglaman/phpstan-drupal --dev -W --no-interaction --no-progress
-          vendor/bin/phpcs --config-set installed_paths vendor/drupal/coder/coder_sniffer,vendor/slevomat/coding-standard
 
       - name: Add the module
         run: |
