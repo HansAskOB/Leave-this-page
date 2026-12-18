@@ -55,6 +55,7 @@ msgstr "Hvilke sider som får knappen «Forlat denne siden», og den nøytrale s
 msgid "Adds an \"Exit this page\" button and keyboard shortcut (Shift three times) to pages where a visitor may be at risk if someone sees what they are reading. Choose the pages and the neutral site under <a href=\":url\">Exit this page</a>. Editors can also switch the button on for a single page with a checkbox field."
 msgstr "Legger knappen «Forlat denne siden» og hurtigtasten (Shift tre ganger) på sider der besøkende kan være i fare hvis noen ser hva de leser. Velg sidene og den nøytrale siden under <a href=\":url\">Forlat denne siden</a>. Redaktører kan også slå på knappen for én side med et avkrysningsfelt."
 
+msgctxt "Exit this page"
 msgid "Emergency"
 msgstr "Nødutgang:"
 

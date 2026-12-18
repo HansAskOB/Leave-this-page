@@ -15,7 +15,7 @@
 #}
 <div class="localgov-exit-page">
   <div class="localgov-exit-page__action">
-    <a href="{{ url }}" class="localgov-exit-page__button" rel="nofollow noreferrer" data-localgov-exit-page><span class="visually-hidden">{{ 'Emergency'|t }} </span>{{ label }}</a>
+    <a href="{{ url }}" class="localgov-exit-page__button" rel="nofollow noreferrer" data-localgov-exit-page><span class="visually-hidden">{{ 'Emergency'|t({}, {'context': 'Exit this page'}) }} </span>{{ label }}</a>
     <span class="localgov-exit-page__indicator" aria-hidden="true" hidden data-localgov-exit-page-indicator>
       <span class="localgov-exit-page__dot" data-localgov-exit-page-dot></span>
       <span class="localgov-exit-page__dot" data-localgov-exit-page-dot></span>
