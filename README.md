@@ -136,12 +136,28 @@ The module ships its own `.po` files in `translations/` and declares them in
 imports them. Norwegian Bokmål is included. Other languages are welcome as
 pull requests.
 
+## Development
+
+```
+vendor/bin/phpcs --standard=Drupal,DrupalPractice \
+  web/modules/custom/localgov_exit_page
+vendor/bin/phpstan analyse --level=5 web/modules/custom/localgov_exit_page
+vendor/bin/phpunit -c web/core \
+  web/modules/custom/localgov_exit_page/tests/src/Kernel
+```
+
+The same three run in GitHub Actions on every push and pull request. The
+kernel tests cover path matching, the render array, the safety page and the
+field storage. The keyboard shortcut and the overlay are JavaScript and are
+tested by hand, in browsers and with screen readers.
+
 ## Before going live
 
 GOV.UK asks every service to do research with its own users before using
 the component. Test the button and the shortcut in every browser your
-residents use, and with at least one screen reader. The pattern only helps if it works for the
-person who needs it most, on the device they happen to have.
+residents use, and with at least one screen reader. The pattern only helps
+if it works for the person who needs it most, on the device they happen to
+have.
 
 ## Origin
 

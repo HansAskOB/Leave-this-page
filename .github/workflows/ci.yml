@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: phpcs, phpstan and PHPUnit
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: drupal
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "mysqladmin ping -proot"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: module
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: gd, pdo_mysql
+          coverage: none
+
+      - name: Create a Drupal project
+        run: |
+          composer create-project drupal/recommended-project:^11.1 drupal --no-interaction --no-progress
+          cd drupal
+          composer require drupal/core-dev:^11.1 --dev --no-interaction --no-progress
+          composer require mglaman/phpstan-drupal --dev --no-interaction --no-progress
+          vendor/bin/phpcs --config-set installed_paths vendor/drupal/coder/coder_sniffer,vendor/slevomat/coding-standard
+
+      - name: Add the module
+        run: |
+          mkdir -p drupal/web/modules/custom
+          cp -r module drupal/web/modules/custom/localgov_exit_page
+
+      - name: phpcs (Drupal and DrupalPractice)
+        working-directory: drupal
+        run: vendor/bin/phpcs --standard=Drupal,DrupalPractice --extensions=php,module,inc,install,test,profile,theme,css,info,txt,md,yml web/modules/custom/localgov_exit_page
+
+      - name: phpstan
+        working-directory: drupal
+        run: |
+          printf 'parameters:\n  level: 5\n  paths:\n    - web/modules/custom/localgov_exit_page\n  excludePaths:\n    - web/modules/custom/localgov_exit_page/.github\n' > phpstan.neon
+          vendor/bin/phpstan analyse --no-progress --configuration=phpstan.neon
+
+      - name: PHPUnit (kernel tests)
+        working-directory: drupal
+        env:
+          SIMPLETEST_DB: mysql://root:root@127.0.0.1/drupal
+          SIMPLETEST_BASE_URL: http://localhost
+          BROWSERTEST_OUTPUT_DIRECTORY: /tmp
+        run: |
+          mkdir -p web/sites/simpletest
+          vendor/bin/phpunit -c web/core web/modules/custom/localgov_exit_page/tests/src/Kernel

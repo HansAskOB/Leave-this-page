@@ -1,6 +1,14 @@
 {
-  "name": "localgovdrupal/localgov_exit_page",
-  "description": "Exit this page button and keyboard shortcut for LocalGov Drupal, following the GOV.UK Design System pattern.",
+  "name": "hansaskob/localgov_exit_page",
+  "description": "Exit this page button and keyboard shortcut for Drupal and LocalGov Drupal, following the GOV.UK Design System pattern.",
   "type": "drupal-module",
-  "license": "GPL-2.0-or-later"
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://github.com/HansAskOB/Leave-this-page",
+  "support": {
+    "issues": "https://github.com/HansAskOB/Leave-this-page/issues",
+    "source": "https://github.com/HansAskOB/Leave-this-page"
+  },
+  "require": {
+    "drupal/core": "^11.1"
+  }
 }

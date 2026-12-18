@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0 (unreleased)
+
+- Kernel tests for path matching, render array, safety page and field
+  storage.
+- GitHub Actions: phpcs (Drupal, DrupalPractice), phpstan level 5 and
+  PHPUnit on every push and pull request.
+- "Emergency" has a translation context, so the module translation wins
+  over the generic community one.
+- Composer name `hansaskob/localgov_exit_page` until the module moves to the
+  LocalGov Drupal organisation.
+- phpcs and phpstan clean.
+
 ## 1.1.0 (2026-12-18)
 
 Closer to the GOV.UK component after a point-by-point comparison.

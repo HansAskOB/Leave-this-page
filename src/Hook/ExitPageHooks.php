@@ -16,7 +16,7 @@ use Drupal\node\NodeInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
- * "Exit this page": a button and a keyboard shortcut (Shift three times).
+ * The "Exit this page" button and keyboard shortcut (Shift three times).
  *
  * Some pages are about situations where a visitor may be in danger if a
  * person who controls them sees the visit, for example domestic abuse or
@@ -34,8 +34,6 @@ use Symfony\Component\HttpFoundation\RequestStack;
 final class ExitPageHooks {
 
   use StringTranslationTrait;
-
-  private const SHORTCUT_PRESSES = 3;
 
   public function __construct(
     private readonly ConfigFactoryInterface $configFactory,
@@ -138,6 +136,8 @@ final class ExitPageHooks {
    *   Path prefixes, for example /children-and-families/domestic-abuse.
    * @param string[] $fields
    *   Names of boolean fields on nodes that switch the button on.
+   * @param \Drupal\Core\Cache\CacheableMetadata $cache
+   *   Cache metadata to add the node to when one is checked.
    */
   private function pageNeedsButton(array $paths, array $fields, CacheableMetadata $cache): bool {
     if ($this->adminContext->isAdminRoute()) {
