@@ -1,4 +1,5 @@
 url: 'https://www.bbc.co.uk/weather'
+safety_page: ''
 paths: {  }
 fields:
   - localgov_exit_page

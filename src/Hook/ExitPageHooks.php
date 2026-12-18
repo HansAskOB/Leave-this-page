@@ -83,6 +83,7 @@ final class ExitPageHooks {
           'url' => NULL,
           'label' => NULL,
           'help' => NULL,
+          'safety_url' => NULL,
         ],
       ],
     ];
@@ -109,12 +110,25 @@ final class ExitPageHooks {
         '#help' => $this->t('The button takes you quickly to @site. You can also press Shift three times. Clear your browsing history if you are worried that someone will see what you have read.', [
           '@site' => preg_replace('/^www\./', '', (string) (parse_url($url, PHP_URL_HOST) ?: $url)),
         ]),
+        '#safety_url' => $this->safetyUrl((string) $config->get('safety_page')),
         '#attached' => ['library' => ['localgov_exit_page/exit_page']],
       ];
     }
     // Merge, do not replace: applyTo() alone would drop the cache contexts
     // other modules have already added to $page_top.
     CacheableMetadata::createFromRenderArray($page_top)->merge($cache)->applyTo($page_top);
+  }
+
+  /**
+   * The address of the safety advice page, or NULL when none is configured.
+   */
+  private function safetyUrl(string $page): ?string {
+    if ($page === '') {
+      return NULL;
+    }
+    return str_starts_with($page, '/')
+      ? Url::fromUserInput($page)->toString()
+      : $page;
   }
 
   /**

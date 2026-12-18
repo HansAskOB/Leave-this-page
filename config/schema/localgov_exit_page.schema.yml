@@ -5,6 +5,9 @@ localgov_exit_page.settings:
     url:
       type: uri
       label: 'Neutral site the button and keyboard shortcut lead to'
+    safety_page:
+      type: string
+      label: 'Page with advice on staying safe online (path or full address, optional)'
     paths:
       type: sequence
       label: 'Path prefixes that get the button (the page and everything below it)'

@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.0 (2026-12-18)
+
+Closer to the GOV.UK component after a point-by-point comparison.
+
+- Three progress dots under the button fill up as Shift is pressed.
+- Visually hidden "Emergency" before the button text.
+- `rel="nofollow noreferrer"` on the button.
+- Overlay is removed if the browser restores the page from its cache
+  (`pageshow`).
+- Optional safety advice page, linked from the help text (setting
+  `safety_page`).
+- Live region announces "Exiting this page." when the button or shortcut
+  is used.
+- README: honest note on colour (GOV.UK red is user-tested, our neutral
+  default is not) and on user research before going live.
+
 ## 1.0.0 (2026-12-18)
 
 First release.

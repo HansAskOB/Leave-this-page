@@ -7,13 +7,21 @@
  * - url: The neutral site the button leads to.
  * - label: The button text.
  * - help: A short explanation of the button and the keyboard shortcut.
+ * - safety_url: Optional link to a page with advice on staying safe online.
  *
- * Keep the data-localgov-exit-page attributes: the JavaScript needs them.
+ * Keep the data-localgov-exit-page* attributes: the JavaScript needs them.
  * Themes override this template to use their own button classes.
  */
 #}
 <div class="localgov-exit-page">
-  <a href="{{ url }}" class="localgov-exit-page__button" rel="noreferrer" data-localgov-exit-page>{{ label }}</a>
-  <p class="localgov-exit-page__help">{{ help }}</p>
+  <div class="localgov-exit-page__action">
+    <a href="{{ url }}" class="localgov-exit-page__button" rel="nofollow noreferrer" data-localgov-exit-page><span class="visually-hidden">{{ 'Emergency'|t }} </span>{{ label }}</a>
+    <span class="localgov-exit-page__indicator" aria-hidden="true" hidden data-localgov-exit-page-indicator>
+      <span class="localgov-exit-page__dot" data-localgov-exit-page-dot></span>
+      <span class="localgov-exit-page__dot" data-localgov-exit-page-dot></span>
+      <span class="localgov-exit-page__dot" data-localgov-exit-page-dot></span>
+    </span>
+  </div>
+  <p class="localgov-exit-page__help">{{ help }}{% if safety_url %} <a href="{{ safety_url }}">{{ 'How to stay safe online'|t }}</a>{% endif %}</p>
   <p class="visually-hidden" aria-live="polite" data-localgov-exit-page-status></p>
 </div>

@@ -39,8 +39,19 @@ reason this module exists.
   button: everything else, including emergency help pages, where a button
   that leaves the page would get in the way. The criterion is danger from a
   person who controls the reader, not how sensitive the topic feels.
-- *Neutral colour, not red.* The button is an exit, not a warning. A red
-  button draws the eye of anyone looking at the screen.
+- *Neutral colour by default, not red.* GOV.UK uses its red warning button,
+  and has tested that with people at risk of domestic abuse. We chose a
+  neutral default because a red button draws the eye of anyone looking at
+  the screen, but we have not yet tested that choice with users. A theme can
+  make it red by overriding the template or the custom properties.
+- *Progress dots.* Three dots under the button fill up as Shift is pressed,
+  as in the GOV.UK component, so sighted keyboard users see that the
+  shortcut is working. A visually hidden "Emergency" precedes the button
+  text for assistive technology, as in GOV.UK Frontend 5.
+- *No secondary skip link.* GOV.UK adds a hidden "Exit this page" link after
+  the skip link for assistive technology users. This module renders the
+  button in the page top region, before the theme's skip link, so the
+  button itself is already the first element in the tab order.
 - *Replace, do not navigate.* `location.replace` removes the page from the
   session history. The page is hidden the instant the button is used, before
   the neutral site has loaded, and the document title is cleared.
@@ -94,6 +105,11 @@ page*):
   `localgov_exit_page`; add it to a content type to let editors decide per
   page. Add other field names here if your site already has one.
 
+- **Safety advice page** (optional): a page on your site with advice on
+  private browsing, clearing history, and that clearing cookies also removes
+  saved passwords. The help text under the button links to it. The GOV.UK
+  pattern recommends such a page; write it for your residents.
+
 Admin pages never get the button.
 
 ## Theming
@@ -122,8 +138,9 @@ pull requests.
 
 ## Before going live
 
-Test the button and the shortcut in every browser your residents use, and
-with at least one screen reader. The pattern only helps if it works for the
+GOV.UK asks every service to do research with its own users before using
+the component. Test the button and the shortcut in every browser your
+residents use, and with at least one screen reader. The pattern only helps if it works for the
 person who needs it most, on the device they happen to have.
 
 ## Origin

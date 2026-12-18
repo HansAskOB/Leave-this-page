@@ -39,6 +39,12 @@ final class SettingsForm extends ConfigFormBase {
       '#default_value' => $config->get('url'),
       '#required' => TRUE,
     ];
+    $form['safety_page'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Safety advice page (optional)'),
+      '#description' => $this->t('A page on this site, such as <code>/how-to-stay-safe-online</code>, or a full address. The help text under the button links to it. The GOV.UK pattern recommends such a page: private browsing, clearing history, and that clearing cookies also removes saved passwords.'),
+      '#default_value' => $config->get('safety_page'),
+    ];
     $form['paths'] = [
       '#type' => 'textarea',
       '#title' => $this->t('Pages that get the button'),
@@ -80,6 +86,7 @@ final class SettingsForm extends ConfigFormBase {
   public function submitForm(array &$form, FormStateInterface $form_state): void {
     $this->config('localgov_exit_page.settings')
       ->set('url', $form_state->getValue('url'))
+      ->set('safety_page', trim((string) $form_state->getValue('safety_page')))
       ->set('paths', $this->lines($form_state->getValue('paths')))
       ->set('fields', $this->lines($form_state->getValue('fields')))
       ->save();
