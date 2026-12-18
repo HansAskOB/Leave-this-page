@@ -1,0 +1,7 @@
+localgov_exit_page.settings:
+  path: '/admin/config/user-interface/exit-page'
+  defaults:
+    _form: '\Drupal\localgov_exit_page\Form\SettingsForm'
+    _title: 'Exit this page'
+  requirements:
+    _permission: 'administer localgov exit page'

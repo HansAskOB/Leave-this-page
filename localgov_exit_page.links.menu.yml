@@ -1,0 +1,5 @@
+localgov_exit_page.settings:
+  title: 'Exit this page'
+  description: 'Which pages get the "Exit this page" button, and the neutral site it leads to.'
+  parent: system.admin_config_ui
+  route_name: localgov_exit_page.settings

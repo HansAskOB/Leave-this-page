@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * "Exit this page" button at the top of the page.
+ *
+ * Available variables:
+ * - url: The neutral site the button leads to.
+ * - label: The button text.
+ * - help: A short explanation of the button and the keyboard shortcut.
+ *
+ * Keep the data-localgov-exit-page attributes: the JavaScript needs them.
+ * Themes override this template to use their own button classes.
+ */
+#}
+<div class="localgov-exit-page">
+  <a href="{{ url }}" class="localgov-exit-page__button" rel="noreferrer" data-localgov-exit-page>{{ label }}</a>
+  <p class="localgov-exit-page__help">{{ help }}</p>
+  <p class="visually-hidden" aria-live="polite" data-localgov-exit-page-status></p>
+</div>

@@ -1,0 +1,12 @@
+name: 'LocalGov Exit this page'
+type: module
+description: 'Adds an "Exit this page" button and keyboard shortcut (Shift three times) to pages where a visitor may be at risk if someone sees what they are reading, following the GOV.UK Design System pattern.'
+package: 'LocalGov Drupal'
+core_version_requirement: ^11.1
+dependencies:
+  - drupal:node
+  - drupal:field
+# Ships its own translations (translations/<project>.<langcode>.po). Drupal's
+# locale module imports them on locale:check / locale:update.
+'interface translation project': localgov_exit_page
+'interface translation server pattern': modules/custom/localgov_exit_page/translations/%project.%language.po

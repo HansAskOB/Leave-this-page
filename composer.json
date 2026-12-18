@@ -1,0 +1,6 @@
+{
+  "name": "localgovdrupal/localgov_exit_page",
+  "description": "Exit this page button and keyboard shortcut for LocalGov Drupal, following the GOV.UK Design System pattern.",
+  "type": "drupal-module",
+  "license": "GPL-2.0-or-later"
+}

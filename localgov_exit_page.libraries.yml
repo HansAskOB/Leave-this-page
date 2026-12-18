@@ -1,0 +1,9 @@
+exit_page:
+  css:
+    component:
+      css/localgov-exit-page.css: {}
+  js:
+    js/localgov-exit-page.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

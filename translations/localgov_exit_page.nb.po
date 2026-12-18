@@ -1,0 +1,56 @@
+# Norwegian Bokmål translation of LocalGov Exit this page.
+msgid ""
+msgstr ""
+"Project-Id-Version: localgov_exit_page\n"
+"Language: nb\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Exit this page"
+msgstr "Forlat denne siden"
+
+msgid "The button takes you quickly to @site. You can also press Shift three times. Clear your browsing history if you are worried that someone will see what you have read."
+msgstr "Knappen tar deg raskt til @site. Du kan også trykke Shift tre ganger. Slett nettleserloggen hvis du er redd for at noen ser hva du har lest."
+
+msgid "Press Shift once more to exit this page."
+msgid_plural "Press Shift @count more times to exit this page."
+msgstr[0] "Trykk Shift én gang til for å forlate siden."
+msgstr[1] "Trykk Shift @count ganger til for å forlate siden."
+
+msgid "Neutral site"
+msgstr "Nøytral side"
+
+msgid "The button and the keyboard shortcut replace the current page with this site. Choose something unremarkable, such as a weather forecast."
+msgstr "Knappen og hurtigtasten bytter ut siden med denne. Velg noe uskyldig, for eksempel en værmelding."
+
+msgid "Pages that get the button"
+msgstr "Sider som får knappen"
+
+msgid "One path per line, starting with a slash. The page and every page below it get the button, for example <code>/children-and-families/domestic-abuse</code>."
+msgstr "Én sti per linje, med skråstrek først. Siden og alle undersider får knappen, for eksempel <code>/barn-og-familie/barnevernstjenesten</code>."
+
+msgid "Checkbox fields on content"
+msgstr "Avkrysningsfelt på innhold"
+
+msgid "Machine names of boolean fields, one per line. A page whose field is checked gets the button. The module provides the field <code>localgov_exit_page</code>; add it to a content type to let editors choose per page."
+msgstr "Maskinnavn på boolske felt, ett per linje. En side der feltet er krysset av, får knappen. Modulen leverer feltet <code>localgov_exit_page</code>; legg det til en innholdstype så redaktørene kan velge per side."
+
+msgid "The path %path must start with a slash."
+msgstr "Stien %path må begynne med skråstrek."
+
+msgid "%field is not a valid field machine name."
+msgstr "%field er ikke et gyldig maskinnavn for et felt."
+
+msgid "Administer Exit this page"
+msgstr "Administrere Forlat denne siden"
+
+msgid "Choose which pages get the \"Exit this page\" button and where it leads."
+msgstr "Velge hvilke sider som får knappen «Forlat denne siden», og hvor den fører."
+
+msgid "Which pages get the \"Exit this page\" button, and the neutral site it leads to."
+msgstr "Hvilke sider som får knappen «Forlat denne siden», og den nøytrale siden den fører til."
+
+msgid "Adds an \"Exit this page\" button and keyboard shortcut (Shift three times) to pages where a visitor may be at risk if someone sees what they are reading. Choose the pages and the neutral site under <a href=\":url\">Exit this page</a>. Editors can also switch the button on for a single page with a checkbox field."
+msgstr "Legger knappen «Forlat denne siden» og hurtigtasten (Shift tre ganger) på sider der besøkende kan være i fare hvis noen ser hva de leser. Velg sidene og den nøytrale siden under <a href=\":url\">Forlat denne siden</a>. Redaktører kan også slå på knappen for én side med et avkrysningsfelt."

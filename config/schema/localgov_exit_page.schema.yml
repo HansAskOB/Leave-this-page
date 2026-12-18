@@ -1,0 +1,19 @@
+localgov_exit_page.settings:
+  type: config_object
+  label: 'Exit this page settings'
+  mapping:
+    url:
+      type: uri
+      label: 'Neutral site the button and keyboard shortcut lead to'
+    paths:
+      type: sequence
+      label: 'Path prefixes that get the button (the page and everything below it)'
+      sequence:
+        type: path
+        label: 'Path'
+    fields:
+      type: sequence
+      label: 'Boolean fields on nodes that switch the button on for a single page'
+      sequence:
+        type: string
+        label: 'Field name'

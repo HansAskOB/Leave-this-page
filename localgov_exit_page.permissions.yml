@@ -1,0 +1,4 @@
+administer localgov exit page:
+  title: 'Administer Exit this page'
+  description: 'Choose which pages get the "Exit this page" button and where it leads.'
+  restrict access: true
